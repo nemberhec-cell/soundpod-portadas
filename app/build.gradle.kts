@@ -24,6 +24,9 @@ extensions.configure<ApplicationExtension>("android") {
         targetSdk = 37
         versionCode = 33
         versionName = "1.3.7"
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
     }
 
     flavorDimensions += "store"
@@ -149,6 +152,7 @@ dependencies {
     implementation(project(":soundcore"))
 
     implementation(libs.documentfile)
+    implementation(libs.ffmpeg.kit.audio)
     implementation(libs.newpipe.extractor)
 
     testImplementation(libs.junit)
